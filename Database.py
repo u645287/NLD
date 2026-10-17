@@ -2,18 +2,26 @@
 import sqlalchemy
 import pandas as pd
 
+
 class Database(object):
     def __init__(self):
-        host = '10.5.22.73'
-        user = 'u645287'
-        password = 'P%40ssw0rd'
-        database = 'SMT'
-        self.engine = sqlalchemy.create_engine('postgresql://'+ user +':'+ password + '@' + host + ':5432/' + database)
+        host = "10.5.22.73"
+        user = "u645287"
+        password = "P%40ssw0rd"
+        database = "SMT"
+        self.engine = sqlalchemy.create_engine(
+            "postgresql://" + user + ":" + password + "@" + host + ":5432/" + database
+        )
+
     def __del__(self):
         self.engine.dispose()
+
     def get_input(self):
-        return pd.read_sql('select * from ordc_edreg_input order by year, month',self.engine)
-    
+        return pd.read_sql(
+            "select * from ordc_edreg_input order by year, month", self.engine
+        )
+
+
 def postgres_upsert(table, conn, keys, data_iter):
     from sqlalchemy.dialects.postgresql import insert
 
@@ -25,4 +33,3 @@ def postgres_upsert(table, conn, keys, data_iter):
         set_={c.key: c for c in insert_statement.excluded},
     )
     conn.execute(upsert_statement)
-
