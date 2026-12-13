@@ -9,3 +9,5 @@ test.py
 *.pdf
 *.csv
 *.txt
+.venv
+.mypy_cache
