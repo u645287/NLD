@@ -10,3 +10,5 @@ test.py
 *.csv
 *.txt
 .venv
+.env
+.DS_Store

@@ -90,7 +90,9 @@ def load_df(source="xlsx", xlsx_path=None):
     else:
         df = pd.read_excel(xlsx_path or DEFAULT_XLSX)
     df = df.sort_values(["year", "month"]).reset_index(drop=True)
-    df = df[df["temp_avg_north"].notna()].reset_index(drop=True)  # 同 NLD_data：沒溫度的列不用
+    df = df[df["temp_avg_north"].notna()].reset_index(
+        drop=True
+    )  # 同 NLD_data：沒溫度的列不用
     df["is_real"] = df["is_real"].fillna(False).astype(bool)
     df["midx"] = df["year"].astype(int) * 12 + df["month"].astype(int) - 1
     if df["midx"].duplicated().any():
